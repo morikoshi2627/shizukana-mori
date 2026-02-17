@@ -1,0 +1,189 @@
+
+.board {
+  max-width: 900px;
+  margin: 48px auto 64px;
+  padding: 32px 28px 40px;
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 18px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* 見出し */
+.board h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  color: #2f3a2f;
+  letter-spacing: 0.08em;
+}
+
+.board h2::before {
+  content: "🌲";
+  margin-right: 8px;
+}
+
+/* 見出しの下の一言（欲しくなったとき用） */
+/* .board .board-subtitle {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: #666;
+} */
+
+/* 投稿一覧エリア全体 */
+.board-posts {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 個別投稿カード */
+.board-post {
+  padding: 14px 16px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+}
+
+/* 上のメタ情報（名前＋日付） */
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  margin: 0 0 4px;
+  font-size: 12px;
+}
+
+.post-name {
+  font-weight: 600;
+  color: #315137;
+}
+
+.post-date {
+  color: rgba(0, 0, 0, 0.55);
+}
+
+/* カテゴリー表示（小さなタグぽく） */
+.post-category {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: #2f3a2f;
+  background: rgba(191, 222, 195, 0.4);
+}
+
+/* 本文 */
+.post-body {
+  margin: 0;
+  font-size: 14px;
+  color: #333;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+/* 投稿がまだ無いとき */
+.empty {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #555;
+}
+
+/* ページネーション（Laravel標準の簡易対応） */
+.pagination {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.pagination li {
+  list-style: none;
+}
+
+.pagination a,
+.pagination span {
+  display: inline-block;
+  min-width: 28px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  text-decoration: none;
+  color: #315137;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.pagination .active span {
+  background: #9cc89f;
+  color: #fff;
+}
+
+/* 私もボタン */
+.post-actions {
+  margin-top: 10px;
+}
+
+.me-too-button.is-reacted {
+  background: rgba(191, 222, 195, 0.55); /* 淡い森色 */
+  color: #2f3a2f;
+  box-shadow: 0 0 0 rgba(0,0,0,0);
+  cursor: default;
+}
+
+.me-too-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  font-size: 12px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.18s ease;
+}
+
+.me-too-button:hover {
+  background: rgba(255, 255, 255, 0.95);
+  transform: translateY(-1px);
+}
+
+.me-too-button:active {
+  transform: translateY(0px);
+}
+
+.me-too-count {
+  font-weight: 600;
+  color: #2f3a2f;
+}
+
+/* スマホ向け調整 */
+@media (max-width: 640px) {
+  .board {
+    margin: 32px 12px 40px;
+    padding: 24px 18px 28px;
+  }
+
+  .board h2 {
+    font-size: 20px;
+  }
+
+  .board-post {
+    padding: 12px 12px 14px;
+  }
+
+  .post-body {
+    font-size: 13px;
+  }
+
+  .me-too-button {
+  padding: 4px 10px;
+  font-size: 11px;
+  }
+}

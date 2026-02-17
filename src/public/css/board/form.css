@@ -1,0 +1,101 @@
+.board-form {
+  margin-top: 16px;
+  margin-bottom: 28px;
+  padding: 20px 18px 22px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+}
+
+/* フォームの各項目 */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2f3a2f;
+}
+
+/* セレクト・テキストエリア共通 */
+.board-form select,
+.board-form textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  font-size: 14px;
+  font-family: inherit;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.95);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.board-form select:focus,
+.board-form textarea:focus {
+  border-color: #88b88d;
+  box-shadow: 0 0 0 3px rgba(136, 184, 141, 0.25);
+  background: #ffffff;
+}
+
+/* プレースホルダー文 */
+.board-form textarea::placeholder {
+  color: #999;
+}
+
+/* カテゴリー補足文 */
+.form-note {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #777;
+}
+
+/* 送信ボタン */
+.board-form .submit-button {
+  display: inline-block;
+  padding: 9px 22px;
+  border-radius: 999px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2f3a2f;
+  background: linear-gradient(135deg, #c6e0c8, #9cc89f);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.15s ease, filter 0.2s ease;
+}
+
+.board-form .submit-button:hover {
+  transform: translateY(1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  filter: brightness(1.03);
+}
+
+.board-form .submit-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10);
+}
+
+/* エラー表示（今後バリデーションメッセージを出したい場合用） */
+/* .form-error {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #c0392b;
+} */
+
+/* スマホ向け調整 */
+@media (max-width: 640px) {
+  .board-form {
+    padding: 16px 14px 18px;
+    margin-bottom: 24px;
+  }
+
+  .board-form .submit-button {
+    width: 100%;
+    text-align: center;
+  }
+}

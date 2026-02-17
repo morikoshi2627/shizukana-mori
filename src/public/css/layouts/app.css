@@ -1,0 +1,178 @@
+html,
+body {
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.3)),
+    url('/images/shizukana-mori.png') center / cover no-repeat fixed;
+}
+
+body {
+  min-height: 100vh;
+  background: transparent;
+  margin: 0;
+}
+
+.main-content {
+  flex: 1;
+  padding: 40px 60px;
+  /* mainに余白を作る */
+  box-sizing: border-box;
+}
+
+.header {
+  background: rgba(142, 188, 142, 0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+  /* position: sticky;
+  top: 0;
+  z-index: 1000; */
+}
+
+.header-inner {
+  padding: 30px 60px;
+}
+
+.header-logo {
+  font-size: 30px;
+  font-weight: bold;
+  text-decoration: none;
+  color: #2f3a2f;
+  letter-spacing: 0.1em;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.sub {
+  font-size: 18px;
+  font-weight: bold;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.header-logo:hover,
+.sub:hover {
+  color: #666966;
+}
+
+/* フッター */
+/* .footer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(142, 188, 142, 0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 40px 50px 20px 50px;
+  gap: 35px;
+}
+
+.footer-inner{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 25px 0;
+}
+
+.footer-nav-button {
+  display: inline;
+  color: #2f3a2f;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-nav-button:hover {
+  color: #707570;
+} */
+
+
+
+/* Gridレイアウト */
+.container {
+  display: grid;
+  grid-template-columns: 260px 1fr; /* 左:サイドバー 右:メイン */
+  grid-template-rows: auto 1fr auto; /* 上→中央→下 */
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  height: 100vh;
+  overflow-y: auto; /* ← スクロール発生 */
+}
+
+.header { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main { grid-area: main; }
+.footer { grid-area: footer; }
+
+/* サイドバー */
+.sidebar {
+  background: rgba(142, 188, 142, 0.18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 30px 20px;
+  border-right: 1px solid rgba(0,0,0,0.08);
+  grid-area: sidebar;
+  position: sticky;
+  top: 0;
+  height: calc(100vh);
+  align-self: start;
+  margin-top: 3px;
+  margin-bottom: 50px;
+}
+
+.sidebar-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sidebar-links a {
+  text-decoration: none;
+  font-size: 15px;
+  color: #2f3a2f;
+  transition: all 0.3s ease;
+}
+
+.sidebar-links a:hover {
+  color: #5e735e;
+  padding-left: 4px;
+}
+
+/* メイン */
+.main {
+  padding: 40px 60px;
+  box-sizing: border-box;
+}
+
+/* フッター */
+.footer {
+  text-align: center;
+  padding: 14px 0;
+  font-size: 13px;
+  color: #2f3a2f;
+  background: rgba(142, 188, 142, 0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
